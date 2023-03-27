@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+	.input {
+		@apply px-4 py-2 border-solid border-purple-500 border-2 bg-gray-100 rounded-md w-full focus:border-blue-500 focus:shadow-blue-500;
+	}
+	.button {
+		@apply px-5 duration-150 w-full md:w-auto py-1 text-lg font-semibold outline-none text-white rounded-md shadow-md;
+	}
+}
