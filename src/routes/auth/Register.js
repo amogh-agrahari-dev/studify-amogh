@@ -38,7 +38,7 @@ function Register()
         <div className="p-5">
 
 
-            <div className="mx-auto p-5 rounded-lg my-10 border-2 border-gray-400">
+            <div className="mx-auto max-w-2xl p-5 rounded-lg my-10 border-2 border-gray-400">
                 <div className="flex flex-col items-center mb-2">
 
                     <img src="https://thumbs.dreamstime.com/b/protection-shield-security-lock-safety-vector-icon-symbol-147431951.jpg" className="h-20 rounded-lg justify-self-center" alt="" />

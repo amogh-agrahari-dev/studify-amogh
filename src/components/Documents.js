@@ -90,7 +90,7 @@ export default function Documents()
             <div className=' flex md:flex-row space-y-2 md:space-y-0 flex-col items-center md:space-x-3 w-'>
 
 
-                <input type="file" hidden id='fileInput' />
+                <input type="file" hidden id='fileInput' onChange={ changeHandler } ref={ docRef } />
                 <div className='flex flex-1 md:flex-row space-y-4 border-2 border-gray-400 p-3 rounded-lg md:space-y-0 flex-col items-center space-x-2 '>
                     <button className="button bg-blue-500 hover:bg-blue-700 w-full md:w-1/4" onClick={ () => docRef?.current?.click() }>New File</button>
                     <input value={ fileName?.name } type="text" className="px-5 w-full py-1.5 outline-none bg-gray-100 mb-2 md:mb-0 md:w-2/4 rounded-md shadow-md border-2 border-pink-600 focus-within:border-blue-600" placeholder='Enter File Name' />

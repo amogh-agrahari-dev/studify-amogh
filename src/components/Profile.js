@@ -48,6 +48,7 @@ function Profile()
                 toast.error(error.message)
             }
             setLoading(false)
+            setFile(null)
             toast.success("File Uploaded!")
 
             setFile(null)
@@ -64,35 +65,35 @@ function Profile()
 
                 <img src={ photo } className="w-40 h-40 rounded-full justify-center align-middle" alt="" />
             </div>
+            <div className="flex flex-col items-center" >
 
+                <BarLoader color='blue' loading={ loading } />
+            </div>
             <div className='flex flex-row space-x-2 items-center'>
-                <h1 className='text-left font-bold text-xl'>Your Profile Pic</h1>
-                { photo ? (
-                    <img className='h-12 w-12 rounded-full' src={ photo } alt="" />
-                ) : (
-                    null
-                ) }
 
                 <span className="text-xl font-semibold border-l-2 border-solid space-x-2 my-2 px-2">Update</span>
                 <input ref={ fileRef } onChange={ changeHandler } type="file" />
-                { file && (
-                    <img className='h-20 w-20 justify-center rounded-full shadow-lg' src={ file } alt="" />
-                ) }
-                <BarLoader color='blue' className="flex-1" loading={ loading } />
+
 
                 <button className="px-3 py-1 bg-pink-600 hover:bg-pink-800 rounded-sm shadow-lg text-white max-w-full" onClick={ upload } >Upload</button>
             </div>
-            <div className='flex flex-row items-center space-x-2 justify-around border-b-2 py-2'>
+            { file && (
+                <div className='flex flex-col items-center'>
+
+                    <img className='h-20 w-20 justify-center rounded-full shadow-lg' src={ file } alt="" />
+                </div>
+            ) }
+            <div className='flex flex-col  md:flex-row items-center space-y-2 md:space-x-2 justify-around border-b-2 py-2'>
                 <h1 className="text-left font-bold text-xl">Your Email:</h1>
-                <h1 className="text-xl font-bold flex-1 w-full">{ user.email }</h1>
+                <h1 className="text-lg md:text-xl font-bold flex-1">{ user.email }</h1>
             </div>
-            <div className='flex flex-row items-center space-x-2 justify-around border-b-2 py-2'>
+            <div className='flex flex-col  md:flex-row items-center space-y-2 md:space-x-2 justify-around border-b-2 py-2'>
                 <h1 className="text-left font-bold text-xl">Your Name:</h1>
-                <h1 className="text-xl font-bold flex-1 w-full">{ user.name }</h1>
+                <h1 className="text-xl text-center font-bold flex-1">{ user.name }</h1>
             </div>
-            <div className='flex flex-row items-center space-x-2 justify-around border-b-2 py-2'>
+            <div className='flex flex-col  md:flex-row items-center space-y-2 md:space-x-2 justify-around border-b-2 py-2'>
                 <h1 className="text-left font-bold text-xl">Your UserID:</h1>
-                <h1 className="text-xl font-bold flex-1 w-full">{ user.id }</h1>
+                <h1 className="md:text-xl text-md text-center font-bold flex-1 w-full">{ user.id }</h1>
             </div>
         </div>
     )
